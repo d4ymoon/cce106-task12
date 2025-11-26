@@ -48,18 +48,26 @@ class _LoginPageState extends State<LoginPage> {
                 child: loading
                   ? CircularProgressIndicator(color: Colors.white)
                   : Text("Login with Email"),
-                onPressed:  () async {
+                onPressed: () async {
+                  if (!mounted) return;
+
                   setState(() => loading = true);
+
                   final user = await auth.signInWithEmail(
                     emailCtrl.text, passwordCtrl.text);
+
+                  if (!mounted) return;
                   setState(() => loading = false);
+
                   if (user != null) {
+                    if (!mounted) return;
                     Navigator.pushReplacement(
                       context,
                       MaterialPageRoute(builder: (context) => HomePage()),
                     );
                   }
                 },
+
               ),
               SizedBox(height: 12),
               TextButton(
